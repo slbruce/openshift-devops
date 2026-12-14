@@ -1,0 +1,11 @@
+# Shared placeholder. Replace with common infra labeling helpers if any;
+# cluster-specific MachineSets belong in clusters/<name>/... patches.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: infra-nodes-placeholder
+  namespace: openshift-machine-api
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+data:
+  note: "TODO: replace with shared infra-node manifests; patch per cluster for sizes/counts"

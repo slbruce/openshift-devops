@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: infra-nodes-placeholder
+  namespace: openshift-machine-api
+data:
+  note: "nonprod: TODO MachineSet sizes/counts and infra labels"

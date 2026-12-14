@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cluster-config
+  namespace: openshift-gitops
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: REPLACE_ME_GIT_REPO_URL
+        revision: main
+        directories:
+          - path: clusters/prod/*/*/*
+  template:
+    metadata:
+      name: '{{index .path.segments 3}}-{{.path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: REPLACE_ME_GIT_REPO_URL
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

@@ -1,0 +1,22 @@
+# Shared etcd backup CronJob. Override schedule/command per cluster with patches if needed.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: etcd-backup
+  namespace: openshift-etcd
+  annotations:
+    argocd.argoproj.io/sync-wave: "30"
+spec:
+  schedule: "0 2 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: etcd-backup
+              image: registry.redhat.io/openshift4/ose-cli:latest
+              command:
+                - /bin/bash
+                - -c
+                - echo "TODO: replace with real etcd backup command"
